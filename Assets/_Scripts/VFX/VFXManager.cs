@@ -11,6 +11,7 @@ public class VFXManager : MonoBehaviour
     [SerializeField] private VisualEffect _rocket;
     [SerializeField] private VisualEffect _magnet;
     [SerializeField] private VisualEffect _endPocket;
+    [SerializeField] private VisualEffect _uiStar;
 
 
     private bool _magnetPlaying = false; //Magnet Vfx is on
@@ -45,6 +46,7 @@ public class VFXManager : MonoBehaviour
         {
             _magnet.gameObject.transform.rotation = Quaternion.identity;
         }
+        _uiStar.Simulate(Time.unscaledDeltaTime);
     }
 
 

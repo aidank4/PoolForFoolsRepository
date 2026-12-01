@@ -6,6 +6,8 @@ using UnityEngine.UI;
 public class PlayerControls : MonoBehaviour
 {
     [Header("References")]
+    [SerializeField] private GameObject _pauseRef;
+    private Pause _pause;
     [SerializeField] private GameObject _cameraRef;
     private CameraMovement _camera;
     [SerializeField] private GameObject _powerUpUIRef;
@@ -28,6 +30,7 @@ public class PlayerControls : MonoBehaviour
     {
         //ref
         #region
+        _pause = _pauseRef.GetComponent<Pause>();
         _camera = _cameraRef.GetComponent<CameraMovement>();
         _powerUpUIScript = _powerUpUIRef.GetComponent<PowerUpUI>();
         _inventoryScript = _inventoryRef.GetComponent<InventoryManager>();
@@ -214,6 +217,19 @@ public class PlayerControls : MonoBehaviour
             {
                 SabotageUIHelper();
             }
+        }
+    }
+
+
+    /// <summary>
+    /// Pause / unpause
+    /// </summary>
+    /// <param name="context"></param>
+    public void Pause(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            _pause.TogglePauseUI();
         }
     }
 }
