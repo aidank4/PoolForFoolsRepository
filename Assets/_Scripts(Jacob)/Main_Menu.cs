@@ -5,20 +5,26 @@ using UnityEngine.UI;
 
 public class Main_Menu : MonoBehaviour
 {
-    [SerializeField] private Button _startButton;
-    [SerializeField] private GameObject _pauseRef;
+    [Header("References")]
     [SerializeField] private GameObject _mainMenu;
+    [SerializeField] private GameObject _settingsMenuRef;
+    private Settings _settingsMenu;
+    [SerializeField] private GameObject _pauseRef;
     private Pause _pause;
+
+    //Misc
+    public Button startButton;
     private bool _gamePaused;
 
     private void Start()
     {
-        _pause = _pauseRef.GetComponent<Pause>();
         OpenMainMenu();
     }
 
     private void OnEnable()
     {
+        _pause = _pauseRef.GetComponent<Pause>();
+        _settingsMenu = _settingsMenuRef.GetComponentInParent<Settings>();
         if (_pause != null)
         {
             _pause.Paused += HandlePause;
@@ -42,7 +48,7 @@ public class Main_Menu : MonoBehaviour
     public void OpenMainMenu()
     {
         _mainMenu.gameObject.SetActive(true);
-        EventSystem.current.SetSelectedGameObject(_startButton.gameObject);
+        EventSystem.current.SetSelectedGameObject(startButton.gameObject);
         InputManager.Instance.SwitchCurrentActionMap("UI");
         //Play music
     }
@@ -62,7 +68,8 @@ public class Main_Menu : MonoBehaviour
         else //back to pause screen
         {
             //stay in UI Input mode
-            _pause.TogglePauseUI();
+            EventSystem.current.SetSelectedGameObject(_pause.resumeButton.gameObject);
+            //_pause.TogglePauseUI();
         }
     }
 
@@ -71,21 +78,28 @@ public class Main_Menu : MonoBehaviour
         Application.Quit();
     }
 
-    public void onStart()
+    public void onStart() //play game
     {
         CloseMainMenu();
     }
 
     public void onSettings()
     {
-        SceneManager.LoadScene("SettingsMenu");
+        _settingsMenu.OpenSettings();
     }
 
+
+    /// <summary>
+    /// Set game paused bool true when game is paused
+    /// </summary>
     private void HandlePause()
     {
         _gamePaused = true;
     }
 
+    /// <summary>
+    /// Set game paused bool false when game is unpaused
+    /// </summary>
     private void HandleUnPause()
     {
         _gamePaused = false;

@@ -5,11 +5,17 @@ using UnityEngine.UI;
 
 public class Pause : MonoBehaviour
 {
-    [SerializeField] private Button _resumeButton;
+    [Header("References")]
     [SerializeField] private GameObject _mainMenuRef;
     private Main_Menu _mainMenu;
-    private string previousState = "Gameplay";
-    private bool pause = false;
+    [SerializeField] private GameObject _settingsMenuRef;
+    private Settings _settingsMenu;
+
+
+    //Misc
+    public Button resumeButton;
+    private string previousState = "Gameplay"; 
+    private bool pause = false; //breifly set true when pause menu opened so late update can pause
 
 
     //Event
@@ -19,6 +25,7 @@ public class Pause : MonoBehaviour
     private void Awake()
     {
         _mainMenu = _mainMenuRef.GetComponentInParent<Main_Menu>();
+        _settingsMenu = _settingsMenuRef.GetComponentInParent<Settings>();
         this.gameObject.SetActive(false);
     }
     private void LateUpdate()
@@ -30,6 +37,10 @@ public class Pause : MonoBehaviour
         }
     }
 
+
+    /// <summary>
+    /// Pause game or Unpause
+    /// </summary>
     public void TogglePauseUI()
     {
         if (this.gameObject.activeSelf) //pause off
@@ -53,13 +64,18 @@ public class Pause : MonoBehaviour
             //Input Map
             previousState = InputManager.Instance.currentActionMap.name;
             InputManager.Instance.SwitchCurrentActionMap("UI");
-            EventSystem.current.SetSelectedGameObject(_resumeButton.gameObject);
+            EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
         }
     }
 
     public void OpenMainMenu()
     {
         _mainMenu.OpenMainMenu();
+    }
+
+    public void OpenSettings()
+    {
+        _settingsMenu.OpenSettings();
     }
 
 }
