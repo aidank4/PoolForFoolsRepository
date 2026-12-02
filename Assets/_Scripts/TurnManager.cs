@@ -46,6 +46,7 @@ public class TurnManager : MonoBehaviour
     public bool keepTurn = false; //Used to see if a player scored a team ball
     private bool _lostTurn = false; // fixes the issue where if a good ball was scored after bad ball then keep turn would still be made true
     public bool scratch = false; //Gets set true by the pocket manager
+    private bool _gameOver = false; //used to not switch turn when a player has won.
 
     [Header("PowerUps")]
     private bool _sabotaged = false; //Set true when the following player is sabotaged - Used to activate PU's at theh correct time
@@ -92,6 +93,7 @@ public class TurnManager : MonoBehaviour
         if (_pocketManager != null)
         {
             _pocketManager.PocketWorkCompleted += HandlePocketWorkCompleted;
+            _pocketManager.WinGame += HandleWinGame;
         }
         SO_PowerUp.UsePU += HandlePU;
     }
@@ -113,6 +115,7 @@ public class TurnManager : MonoBehaviour
         if (_pocketManager != null)
         {
             _pocketManager.PocketWorkCompleted -= HandlePocketWorkCompleted;
+            _pocketManager.WinGame -= HandleWinGame;
         }
         SO_PowerUp.UsePU -= HandlePU;
     }
@@ -266,36 +269,39 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     private void SwitchTurn()
     {
-        if (!keepTurn) //Switch turn
+        if (!_gameOver) //check if game over
         {
-            _inventory.UpdateInventory();
-            _inventory.UpdateUsingPUs(false);
-            _puUI.ResetSabotageUI();
-            _turnSwitchUI.SetActive(true); //Play the turn transition
-            _turnText.text = string.Empty;
+            if (!keepTurn) //Switch turn
+            {
+                _inventory.UpdateInventory();
+                _inventory.UpdateUsingPUs(false);
+                _puUI.ResetSabotageUI();
+                _turnSwitchUI.SetActive(true); //Play the turn transition
+                _turnText.text = string.Empty;
 
-            if (currentPlayer == playerOne)
-            {
-                currentPlayer = playerTwo;
-                _turnText.text = "Player 2";
+                if (currentPlayer == playerOne)
+                {
+                    currentPlayer = playerTwo;
+                    _turnText.text = "Player 2";
+                }
+                else
+                {
+                    currentPlayer = playerOne;
+                    _turnText.text = "Player 1";
+                }
+                _lostTurn = false; // reset lost turn once the switch turn has been called
+                scratch = false;
+                keepTurn = true; //reser this true gets set false after shooting
             }
-            else
+            else //Keep turn
             {
-                currentPlayer = playerOne;
-                _turnText.text = "Player 1";
+                //Normally handled by turn switch dart event.
+                _poolCueScript.shootAvailable = true;
+                _poolCueScript.RespawnPoolCue();
+                _puUI.ResetSabotageUI();
+                _inventory.UpdateUsingPUs(true);
+                KeepingTurn?.Invoke();
             }
-            _lostTurn = false; // reset lost turn once the switch turn has been called
-            scratch = false;
-            keepTurn = true; //reser this true gets set false after shooting
-        }
-        else //Keep turn
-        {
-            //Normally handled by turn switch dart event.
-            _poolCueScript.shootAvailable = true;
-            _poolCueScript.RespawnPoolCue();
-            _puUI.ResetSabotageUI();
-            _inventory.UpdateUsingPUs(true);
-            KeepingTurn?.Invoke();
         }
     }
 
@@ -316,6 +322,12 @@ public class TurnManager : MonoBehaviour
 
     //EVENT HANDLING
     #region
+
+    private void HandleWinGame(int notNeeded)
+    {
+        _gameOver = true;
+    }
+
 
     /// <summary>
     /// Set inventory ready true and try to switch turns

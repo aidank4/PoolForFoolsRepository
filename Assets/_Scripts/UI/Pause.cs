@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Pause : MonoBehaviour
@@ -78,4 +79,13 @@ public class Pause : MonoBehaviour
         _settingsMenu.OpenSettings();
     }
 
+
+    public void ResetGame()
+    {
+        Time.timeScale = 1f; //unpause
+        AudioListener.pause = false;
+
+        WinScreen.reset = true;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
 }

@@ -42,8 +42,6 @@ public class PocketManager : MonoBehaviour
     [SerializeField] private GameObject _pocketUIRef;
     private PocketUI _pocketUI;
     [SerializeField] private GameObject _cork;
-    [SerializeField] private Image _winScreenPOne;
-    [SerializeField] private Image _winScreenPTwo;
 
 
     [Header("Collections")]
@@ -98,6 +96,7 @@ public class PocketManager : MonoBehaviour
     public event Action<GameObject> BallRespawned;
     public event Action Reversed;
     public event Action<bool> BigBallsShrunk; //bool is to say this was not a shot
+    public event Action<int> WinGame; //Called when game is won
 
 
     private void Awake()
@@ -118,8 +117,6 @@ public class PocketManager : MonoBehaviour
         #region
         _highlightObject.SetActive(false);
         _controlsUI.gameObject.SetActive(false);
-        _winScreenPOne.gameObject.SetActive(false);
-        _winScreenPTwo.gameObject.SetActive(false);
         _endPocket.SetActive(false);
         #endregion
 
@@ -370,15 +367,11 @@ public class PocketManager : MonoBehaviour
                         winner = DetermineWinner(true);
                     }
 
-                    //Show Winner
-                    if (winner == _turnManager.playerOne)
-                    {
-                        _winScreenPOne.gameObject.SetActive(true);
-                    }
-                    else
-                    {
-                        _winScreenPTwo.gameObject.SetActive(true);
-                    }
+
+                    //Call Win Event and pass winner
+                    WinGame?.Invoke(winner);
+
+                    
 
                     Destroy(ball.gameObject); //Ball
                     break;
