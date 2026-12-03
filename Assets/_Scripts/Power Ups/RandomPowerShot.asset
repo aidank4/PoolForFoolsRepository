@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RandomPowerShot
   m_EditorClassIdentifier: Assembly-CSharp::SO_PowerUp
   id: Random Power Shot
-  description: Opponent has 0 control over shot power!
+  description: Opponent has no control over shot power!
   sabDescription: Your shot power is random!
   sabotage: 1
   affectNext: 1
