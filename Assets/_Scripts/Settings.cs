@@ -17,6 +17,9 @@ public class Settings : MonoBehaviour
     [SerializeField] Toggle _terrainToggle;
     [SerializeField] GameObject _terrain;
 
+    [Header("SavedSettings")]
+    private static bool _checked = true; //used to save the terrain check status
+
 
     //Misc
     private bool _gamePaused;
@@ -27,7 +30,7 @@ public class Settings : MonoBehaviour
         _pause = _pauseRef.GetComponent<Pause>();
         _mainMenu = _mainMenuRef.GetComponentInParent<Main_Menu>();
         _settingsMenu.SetActive(false);
-        _terrainToggle.isOn = true;
+        _terrainToggle.isOn = _checked;
     }
 
     private void OnEnable()
@@ -88,11 +91,13 @@ public class Settings : MonoBehaviour
     {
         if (_terrainToggle.isOn)
         {
-            _terrainToggle.isOn = false;
+            _checked = false;
+            _terrainToggle.isOn = _checked;
         }
         else
         {
-            _terrainToggle.isOn = true;
+            _checked = true;
+            _terrainToggle.isOn = _checked;
         }
     }
 

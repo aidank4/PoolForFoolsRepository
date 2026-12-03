@@ -18,8 +18,8 @@ public class PlayerControls : MonoBehaviour
     private PocketManager _pocketManager;
     [SerializeField] private GameObject _poolCueRef;
     private Player _poolCueScript; //need so we can check if shot is available
-    [SerializeField] private TMP_Text _controlsExplained;
-    [SerializeField] private TMP_Text _controlsHidden;
+    [SerializeField] private GameObject _controlsExplained;
+    [SerializeField] private GameObject _controlsHidden;
     [SerializeField] private GameObject _slotA;
     [SerializeField] private GameObject _slotB;
     [SerializeField] private GameObject _slotC;
@@ -39,8 +39,8 @@ public class PlayerControls : MonoBehaviour
         #endregion
         //UI
         #region
-        _controlsExplained.gameObject.SetActive(false);
-        _controlsHidden.gameObject.SetActive(true);
+        _controlsExplained.SetActive(false);
+        _controlsHidden.SetActive(true);
         #endregion
     }
 
@@ -168,14 +168,14 @@ public class PlayerControls : MonoBehaviour
         {
             if(_controlsHidden.gameObject.activeSelf)
             {
-                _controlsExplained.gameObject.SetActive(true);
-                _controlsHidden.gameObject.SetActive(false);
+                _controlsExplained.SetActive(true);
+                _controlsHidden.SetActive(false);
                 return;
             }
             else
             {
-                _controlsExplained.gameObject.SetActive(false);
-                _controlsHidden.gameObject.SetActive(true);
+                _controlsExplained.SetActive(false);
+                _controlsHidden.SetActive(true);
             }
         }
     }
