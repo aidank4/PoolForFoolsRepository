@@ -43,6 +43,8 @@ public class PocketManager : MonoBehaviour
     private PocketUI _pocketUI;
     [SerializeField] private GameObject _cork;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip _scratchAudio;
 
     [Header("Collections")]
     [SerializeField] private PocketedBallData[] _pocketedBalls;
@@ -377,6 +379,7 @@ public class PocketManager : MonoBehaviour
                 }
             case "CueBall":
                 {
+                    SFXManager.Instance.PlaySFX(_scratchAudio, 1f); //1 is max volume
                     _turnManager.scratch = true;
                     _turnManager.keepTurn = false;
                     Scratched?.Invoke();
