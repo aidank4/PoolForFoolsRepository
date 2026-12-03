@@ -269,39 +269,36 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     private void SwitchTurn()
     {
-        if (!_gameOver) //check if game over
+        if (!keepTurn) //Switch turn
         {
-            if (!keepTurn) //Switch turn
-            {
-                _inventory.UpdateInventory();
-                _inventory.UpdateUsingPUs(false);
-                _puUI.ResetSabotageUI();
-                _turnSwitchUI.SetActive(true); //Play the turn transition
-                _turnText.text = string.Empty;
+            _inventory.UpdateInventory();
+            _inventory.UpdateUsingPUs(false);
+            _puUI.ResetSabotageUI();
+            _turnSwitchUI.SetActive(true); //Play the turn transition
+            _turnText.text = string.Empty;
 
-                if (currentPlayer == playerOne)
-                {
-                    currentPlayer = playerTwo;
-                    _turnText.text = "Player 2";
-                }
-                else
-                {
-                    currentPlayer = playerOne;
-                    _turnText.text = "Player 1";
-                }
-                _lostTurn = false; // reset lost turn once the switch turn has been called
-                scratch = false;
-                keepTurn = true; //reser this true gets set false after shooting
-            }
-            else //Keep turn
+            if (currentPlayer == playerOne)
             {
-                //Normally handled by turn switch dart event.
-                _poolCueScript.shootAvailable = true;
-                _poolCueScript.RespawnPoolCue();
-                _puUI.ResetSabotageUI();
-                _inventory.UpdateUsingPUs(true);
-                KeepingTurn?.Invoke();
+                currentPlayer = playerTwo;
+                _turnText.text = "Player 2";
             }
+            else
+            {
+                currentPlayer = playerOne;
+                _turnText.text = "Player 1";
+            }
+            _lostTurn = false; // reset lost turn once the switch turn has been called
+            scratch = false;
+            keepTurn = true; //reser this true gets set false after shooting
+        }
+        else //Keep turn
+        {
+            //Normally handled by turn switch dart event.
+            _poolCueScript.shootAvailable = true;
+            _poolCueScript.RespawnPoolCue();
+            _puUI.ResetSabotageUI();
+            _inventory.UpdateUsingPUs(true);
+            KeepingTurn?.Invoke();
         }
     }
 
@@ -343,7 +340,10 @@ public class TurnManager : MonoBehaviour
     /// </summary>
     private void HandlePocketWorkCompleted()
     {
-        _inventory.CheckForUIConflict(); //This will call inventory ready which leads to switch turn
+        if (!_gameOver) //check if game over
+        {
+            _inventory.CheckForUIConflict(); //This will call inventory ready which leads to switch turn
+        }
     }
 
 

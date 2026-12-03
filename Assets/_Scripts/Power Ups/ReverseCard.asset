@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ReverseCard
   m_EditorClassIdentifier: Assembly-CSharp::SO_PowerUp
   id: Reverse Card
-  description: Pick a pocket and the most recent ball scored will come back out!
+  description: Respawn 1 ball from a pocket!
   sabDescription: 
   sabotage: 1
   affectNext: 0

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: MultiShot
   m_EditorClassIdentifier: Assembly-CSharp::SO_PowerUp
   id: Multi Shot
-  description: 'For one turn: shoot in 3 directions at once!'
+  description: 3 cue balls! 3 directions!
+  sabDescription: 
   sabotage: 0
   affectNext: 0
   affectShot: 1

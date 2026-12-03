@@ -192,14 +192,12 @@ public class PlayerControls : MonoBehaviour
             _camera.ToggleCamUI();
             if (InputManager.Instance.currentActionMap.name == "CameraMove" || InputManager.Instance.currentActionMap.name == "CameraRot") //Switch to game
             {
-                Debug.Log("Back to game");
                 InputManager.Instance.SwitchCurrentActionMap("Gameplay");
                 
 
             }
             else //Switch to cam
             {
-                Debug.Log("Camera Time");
                 InputManager.Instance.SwitchCurrentActionMap("CameraMove");
             }
         }

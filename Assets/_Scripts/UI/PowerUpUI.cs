@@ -5,6 +5,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.TextCore.Text;
 using UnityEngine.UI;
 
 public class PowerUpUI : MonoBehaviour
@@ -16,6 +17,7 @@ public class PowerUpUI : MonoBehaviour
     [SerializeField] private Image _powerUpIcon;
     [SerializeField] private Image _conflictIcon;
     [SerializeField] private TMP_Text _descriptionText;
+    [SerializeField] private TMP_FontAsset _descriptionFont;
     [SerializeField] private TMP_Text _nameText;
     [SerializeField] private Button _swapButton; // do the swap button bc this will be first highlighted button and we dont want that to be toss
     [SerializeField] private Button _slotA; // when swap gets clicked highlight slotA
@@ -208,9 +210,13 @@ public class PowerUpUI : MonoBehaviour
             //Create object with a text component
             GameObject dObj = new GameObject("powerUpDescription");
             TextMeshProUGUI dText = dObj.AddComponent<TextMeshProUGUI>();
+            RectTransform dRect = dObj.GetComponent<RectTransform>();
             dText.text = powerUp.sabDescription; //Assign text to sabotage description
+            dText.font = _descriptionFont;
             dText.alignment = TextAlignmentOptions.Center;
             dObj.transform.SetParent(_sBorders[i].transform.GetChild(1), false); //1 is desc parent - 0 is icon parent
+            dRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 600f);
+            dRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 100f);
 
 
             //save reference

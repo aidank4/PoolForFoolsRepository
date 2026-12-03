@@ -12,6 +12,9 @@ public class VFXManager : MonoBehaviour
     [SerializeField] private VisualEffect _magnet;
     [SerializeField] private VisualEffect _endPocket;
     [SerializeField] private VisualEffect _uiStar;
+    [SerializeField] private GameObject _winFireWorks;
+    [SerializeField] private GameObject _pocketManagerRef;
+    private PocketManager _pocketManager;
 
 
     private bool _magnetPlaying = false; //Magnet Vfx is on
@@ -20,8 +23,11 @@ public class VFXManager : MonoBehaviour
 
     void Awake()
     {
+        //ref
+        _pocketManager = _pocketManagerRef.GetComponent<PocketManager>();
         //Hide
         #region
+        _winFireWorks.SetActive(false);
         _fireworkPU.SetActive(false);
         _fireworkSabotage.SetActive(false);
         _explosion.gameObject.SetActive(false);
@@ -30,6 +36,22 @@ public class VFXManager : MonoBehaviour
         _endPocket.gameObject.SetActive(false);
         #endregion
     }
+
+    private void OnEnable()
+    {
+        if (_pocketManager != null)
+        {
+            _pocketManager.WinGame += HandleWinGame;
+        }
+    }
+    private void OnDisable()
+    {
+        if (_pocketManager != null)
+        {
+            _pocketManager.WinGame -= HandleWinGame;
+        }
+    }
+
 
     // Update is called once per frame
     void Update()
@@ -185,5 +207,12 @@ public class VFXManager : MonoBehaviour
     public void PocketVFXOff()
     {
         _endPocket.gameObject.SetActive(false);
+    }
+
+
+    //EVENTS
+    private void HandleWinGame(int useless)
+    {
+        _winFireWorks.SetActive(true);
     }
 }

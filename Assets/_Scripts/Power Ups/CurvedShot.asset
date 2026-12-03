@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CurvedShot
   m_EditorClassIdentifier: Assembly-CSharp::SO_PowerUp
   id: Curved Shot
-  description: Your opponents shot will be curved!
+  description: Opponents shot is curved!
   sabDescription: Your shot curves right!
   sabotage: 1
   affectNext: 1

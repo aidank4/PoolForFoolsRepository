@@ -354,7 +354,6 @@ public class PocketManager : MonoBehaviour
                 }
             case "EightBall":
                 {
-                    Debug.Log("EightBall");
                     int winner = 0;
 
                     //Determine winner

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CallTheirShot
   m_EditorClassIdentifier: Assembly-CSharp::SO_PowerUp
   id: Call Their Shot
-  description: Pick one pocket for your opponent to use on their next turn!
+  description: Opponent only gets 1 pocket!
   sabDescription: You only have one pocket!
   sabotage: 1
   affectNext: 1

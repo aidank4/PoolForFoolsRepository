@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: MagneticShot
   m_EditorClassIdentifier: Assembly-CSharp::SO_PowerUp
   id: Magnetic Shot
-  description: my cue ball is so attractive
+  description: My cue ball is so attractive!
+  sabDescription: 
   sabotage: 0
   affectNext: 0
   affectShot: 1

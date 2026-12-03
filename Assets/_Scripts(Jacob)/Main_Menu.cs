@@ -47,7 +47,6 @@ public class Main_Menu : MonoBehaviour
     /// </summary>
     public void OpenMainMenu()
     {
-        Debug.Log("Main menu and reset is " + WinScreen.reset);
         if (!WinScreen.reset) //Open main menu to start unless reset game is true - bc we want to reset with game open no main menu
         {
             _mainMenu.gameObject.SetActive(true);
@@ -61,7 +60,6 @@ public class Main_Menu : MonoBehaviour
             InputManager.Instance.SwitchCurrentActionMap("Gameplay");
             WinScreen.reset = false;
         }
-        Debug.Log(InputManager.Instance.currentActionMap.name);
     }
 
 

@@ -14,6 +14,8 @@ public class Settings : MonoBehaviour
     private Pause _pause;
     [SerializeField] private GameObject _mainMenuRef;
     private Main_Menu _mainMenu;
+    [SerializeField] Toggle _terrainToggle;
+    [SerializeField] GameObject _terrain;
 
 
     //Misc
@@ -25,6 +27,7 @@ public class Settings : MonoBehaviour
         _pause = _pauseRef.GetComponent<Pause>();
         _mainMenu = _mainMenuRef.GetComponentInParent<Main_Menu>();
         _settingsMenu.SetActive(false);
+        _terrainToggle.isOn = true;
     }
 
     private void OnEnable()
@@ -76,6 +79,39 @@ public class Settings : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(_pause.resumeButton.gameObject);
         }
     }
+
+
+    /// <summary>
+    /// Check on or off the visual for terrain toggle
+    /// </summary>
+    public void CheckMark()
+    {
+        if (_terrainToggle.isOn)
+        {
+            _terrainToggle.isOn = false;
+        }
+        else
+        {
+            _terrainToggle.isOn = true;
+        }
+    }
+
+
+    /// <summary>
+    /// Show or hide terrain
+    /// </summary>
+    public void ToggleTerrain()
+    {
+        if (_terrain.activeSelf)
+        {
+            _terrain.SetActive(false);
+        }
+        else
+        {
+            _terrain.SetActive(true);
+        }
+    }
+
 
     public void Sound()
     {
