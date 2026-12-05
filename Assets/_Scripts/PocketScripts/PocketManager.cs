@@ -44,7 +44,14 @@ public class PocketManager : MonoBehaviour
     [SerializeField] private GameObject _cork;
 
     [Header("Audio")]
-    [SerializeField] private AudioClip _scratchAudio;
+    [SerializeField] private AudioClip _scratchSFX;
+    [SerializeField] private AudioClip _wrongBallSFX;
+    [SerializeField] private AudioClip _rightBallSFX;
+    [SerializeField] private AudioClip _flatlineSFX;
+    [SerializeField] private AudioClip _corkSFX;
+    [SerializeField] private AudioClip _ctsSFX;
+    [SerializeField] private AudioClip _reverseSFX;
+
 
     [Header("Collections")]
     [SerializeField] private PocketedBallData[] _pocketedBalls;
@@ -295,10 +302,12 @@ public class PocketManager : MonoBehaviour
                     {
                         _inventory.AddPowerUp();
                         StartCoroutine(_vfxManager.PlayFireworks(child.gameObject.transform.position, false));
+                        SFXManager.Instance.PlaySFX(_rightBallSFX, 1f, false, 0f); //1 is full volume, no loop, no delay
                     }
                     else //Play sabotage fireworks if player scored wrong ball
                     {
                         StartCoroutine(_vfxManager.PlayFireworks(child.gameObject.transform.position, true));
+                        SFXManager.Instance.PlaySFX(_wrongBallSFX, 1f, false, 0f); //1 is full volume, no loop, no delay
                     }
 
                     _turnManager.TurnDeciderStripes();
@@ -330,10 +339,13 @@ public class PocketManager : MonoBehaviour
                     {
                         _inventory.AddPowerUp();
                         StartCoroutine(_vfxManager.PlayFireworks(child.gameObject.transform.position, false));
+                        SFXManager.Instance.PlaySFX(_rightBallSFX, 1f, false, 0f); //1 is full volume, no loop, no delay
+
                     }
                     else //Play sabotage fireworks if player scored wrong ball
                     {
                         StartCoroutine(_vfxManager.PlayFireworks(child.gameObject.transform.position, true));
+                        SFXManager.Instance.PlaySFX(_wrongBallSFX, 1f, false, 0f); //1 is full volume, no loop, no delay
                     }
 
                     _turnManager.TurnDeciderSolids();
@@ -366,6 +378,8 @@ public class PocketManager : MonoBehaviour
                     else //8 ball got score preemptively
                     {
                         winner = DetermineWinner(true);
+                        SFXManager.Instance.PlaySFX(_flatlineSFX, 1f, true, 0f); // full volume, loop, no delay
+                        //turn off music
                     }
 
 
@@ -379,7 +393,7 @@ public class PocketManager : MonoBehaviour
                 }
             case "CueBall":
                 {
-                    SFXManager.Instance.PlaySFX(_scratchAudio, 1f); //1 is max volume
+                    SFXManager.Instance.PlaySFX(_scratchSFX, 1f, false, 0f); //1 is max volume, no loop, no delay
                     _turnManager.scratch = true;
                     _turnManager.keepTurn = false;
                     Scratched?.Invoke();
@@ -577,6 +591,7 @@ public class PocketManager : MonoBehaviour
         }
         cork.transform.position = targetPos; //Set pos exactly on pocket
         cork.transform.rotation = Quaternion.identity;
+        SFXManager.Instance.PlaySFX(_corkSFX, 1f, false, 0f); //Full volume, no loop no delay
 
         if (InputManager.Instance.currentActionMap.name != "SabotageUI" && _powerUpUI._sabotageOverlay.gameObject.activeSelf) //Sabotage UI up but wrong input map -- corking overwrote it
         {
@@ -879,6 +894,7 @@ public class PocketManager : MonoBehaviour
     /// <returns></returns>
     private IEnumerator RespawnBall(GameObject ball)
     {
+        SFXManager.Instance.PlaySFX(_reverseSFX, 1f, false, 0f); //Full volume, no loop, no delay
         _selectedPocket.SetActive(false); //disable pocket so ball doesn't insta get eaten
         Vector3 upDir = new Vector3(0, 3, 0);
         ball.transform.position = _selectedPocket.transform.position + upDir; //Respawn it above pocket
@@ -1307,6 +1323,7 @@ public class PocketManager : MonoBehaviour
         if (powerUp.id == "Call Their Shot")
         {
             _ctsActive = true;
+            SFXManager.Instance.PlaySFX(_ctsSFX, 1f, false, 0f); //Full volume, no loop, no delay
         }
         if (powerUp.id == "Reverse Card")
         {

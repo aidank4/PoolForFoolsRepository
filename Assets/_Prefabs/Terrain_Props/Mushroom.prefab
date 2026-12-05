@@ -75,6 +75,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 87b9ce0cff3f4ae4888f00921fac5925, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6648809036414006032}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 87b9ce0cff3f4ae4888f00921fac5925, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1544880114276818053}
   m_SourcePrefab: {fileID: 100100000, guid: 87b9ce0cff3f4ae4888f00921fac5925, type: 3}
 --- !u!1 &5648272468684882023 stripped
 GameObject:
@@ -103,3 +106,16 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7682724294687611154, guid: 87b9ce0cff3f4ae4888f00921fac5925, type: 3}
+--- !u!114 &1544880114276818053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5648272468684882023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0964da0f5c42584881dcde81dc62e27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MushroomBounce
+  _bounceSFX: {fileID: 8300000, guid: c6349758f38b63c48a61478c14479326, type: 3}

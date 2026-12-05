@@ -95,6 +95,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6fb168a64022db4e8eec39d5ce03c74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ball
+  _hitSFX: {fileID: 8300000, guid: a7aa01d9579cb134bb568ee32fe883ac, type: 3}
 --- !u!1001 &1617108902493937618
 PrefabInstance:
   m_ObjectHideFlags: 0

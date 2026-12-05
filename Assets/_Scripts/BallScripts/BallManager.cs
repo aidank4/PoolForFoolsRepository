@@ -30,6 +30,11 @@ public class BallManager : MonoBehaviour
     [SerializeField] private GameObject _turnManagerRef;
     private TurnManager _turnManager;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip _bombSFX;
+    [SerializeField] private AudioClip _rocketIdleSFX;
+    [SerializeField] private AudioClip _eightBallProtectionSFX;
+
     [Header("Spawn Randomness")]
     [SerializeField] private float _spawnVarianceMin = -0.05f;
     [SerializeField] private float _spawnVarianceMax = 0.05f;
@@ -85,6 +90,7 @@ public class BallManager : MonoBehaviour
     //Events
     public Action<bool> BallsStopped;
     public Action CueBallHit;
+    public Action<GameObject> BallSpawned;
 
 
 
@@ -305,6 +311,7 @@ public class BallManager : MonoBehaviour
                 //spawn and set it to a variable to later reference its rigidbody
                 GameObject spawnBall = Instantiate(_balls[spawnIndex].ballObject, spawnPos + randomPos, Quaternion.identity);
                 _spawnedBalls.Add(spawnBall); //add to list to get rigidbody later in fixed update
+                BallSpawned?.Invoke(spawnBall);
 
                 spawnIndex++;
             }
@@ -587,6 +594,7 @@ public class BallManager : MonoBehaviour
                 }
             }
         }
+        SFXManager.Instance.PlaySFX(_bombSFX, 1f , false, 0.25f); //Full volme, no loop, 0.25 second delay
         _bombBlastActive = false;
         _checkBalls = true;
     }
@@ -750,6 +758,7 @@ public class BallManager : MonoBehaviour
     {
         if (powerUp.id == "Eight Ball Protection")
         {
+            SFXManager.Instance.PlaySFX(_eightBallProtectionSFX, 1f, false, 0f); //full volume, no loop, no delay
             EightBallPU(true);
         }
         if(powerUp.id == "Bomb Shot")
@@ -762,6 +771,7 @@ public class BallManager : MonoBehaviour
         if (powerUp.id == "Rocket Shot")
         {
             RocketBall();
+            SFXManager.Instance.PlaySFX(_rocketIdleSFX, 1f, true, 0f); //full volume, loop, no delay
         }
         if (powerUp.id == "Magnetic Shot")
         {

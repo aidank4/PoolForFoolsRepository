@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -9,12 +10,17 @@ public class ExtraBall : MonoBehaviour
     private Player _poolCueScript;
 
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip _hitSFX;
+
+
     [Header("Misc Variables")]
     private Rigidbody _ballRb;
     private float _minSpeed = 0.2f;
     private bool _canDestroy = false;
 
-
+    //EVENTS
+    public event Action BallsTouched;
     private void Start()
     {
         //ref
@@ -68,6 +74,15 @@ public class ExtraBall : MonoBehaviour
         if ((other.gameObject.tag == "Pocket" || other.gameObject.tag == "EndPocket") && !_poolCueScript.shootAvailable)
         {
             Destroy(this.gameObject);
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "SolidBall" || collision.gameObject.tag == "StripedBall" || collision.gameObject.tag == "EightBall"
+            || collision.gameObject.tag == "CueBall" || collision.gameObject.tag == "CueBallExtra")
+        {
+            BallsTouched?.Invoke(); //Event will cause other script to play sound
         }
     }
 }

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7206173314886243786}
   m_Layer: 0
   m_Name: Cue Ball Extra
-  m_TagString: Untagged
+  m_TagString: CueBallExtra
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -95,6 +95,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543923deb296d394e969ed7d95044b16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExtraBall
+  _hitSFX: {fileID: 8300000, guid: a7aa01d9579cb134bb568ee32fe883ac, type: 3}
 --- !u!1001 &6468004401876602590
 PrefabInstance:
   m_ObjectHideFlags: 0

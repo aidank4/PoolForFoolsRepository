@@ -164,7 +164,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -72.29999, y: -19.700012}
+  m_AnchoredPosition: {x: -72.30005, y: -19.699951}
   m_SizeDelta: {x: 350, y: 200}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &645920652
@@ -245,7 +245,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -77.900024, y: -20.299988}
+  m_AnchoredPosition: {x: -77.8999, y: -20.299927}
   m_SizeDelta: {x: 1200, y: 200}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &1040801252
@@ -296,6 +296,154 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7612971808576748147, guid: a419a78aba79a6c4a84862024090b8d4, type: 3}
   m_PrefabInstance: {fileID: 2229849097528915644}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1759647643
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1759647644}
+  - component: {fileID: 1759647646}
+  - component: {fileID: 1759647645}
+  m_Layer: 0
+  m_Name: MusicManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1759647644
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759647643}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7279335064163746989}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1759647645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759647643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac48fe175d8b0254787c6b4f5eb9a5a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicManager
+  _musicClip:
+  - {fileID: 8300000, guid: c16f04ff83d0dfb45a1d3e7584e7c3d0, type: 3}
+  - {fileID: 8300000, guid: 3bd85c80db9f0e14fb9f4575867a7d3c, type: 3}
+  _pause: {fileID: 4084708220455847319}
+  _mainMenu: {fileID: 1397443167487170591}
+  _settings: {fileID: 637709671203010593}
+--- !u!82 &1759647646
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759647643}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 5394134779535496883, guid: 7f2da079718b1ef4e8f3d12dc6a8165e, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1919061621 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6955942606548298713, guid: a419a78aba79a6c4a84862024090b8d4, type: 3}
@@ -16485,7 +16633,7 @@ ParticleSystem:
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
   looping: 1
-  prewarm: 0
+  prewarm: 1
   playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
@@ -21854,6 +22002,9 @@ MonoBehaviour:
   _vfxManagerRef: {fileID: 4813502352538617472}
   _pocketManagerRef: {fileID: 8993653725285081908}
   _turnManagerRef: {fileID: 554834162095180405}
+  _bombSFX: {fileID: 8300000, guid: d5295ef0ec6e2a54eb74e8d1c5890353, type: 3}
+  _rocketIdleSFX: {fileID: 8300000, guid: ab06316bba5cf454396e3fdee22bfd3e, type: 3}
+  _eightBallProtectionSFX: {fileID: 8300000, guid: 09354a611c9a6de48b6e4c095d3c4ac5, type: 3}
   _spawnVarianceMin: -0.05
   _spawnVarianceMax: 0.05
   _balls:
@@ -21927,7 +22078,7 @@ ParticleSystem:
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
   looping: 1
-  prewarm: 0
+  prewarm: 1
   playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
@@ -40101,28 +40252,31 @@ MonoBehaviour:
   - {fileID: 8926479975326755817}
   - {fileID: 2094010794464656123}
   _availablePUs:
+  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
+  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
+  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
+  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
+  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
   - {fileID: 11400000, guid: e9ee3148d6b68bf42a59d79b307474c4, type: 2}
+  - {fileID: 11400000, guid: 1bfb96eff602c5f438838a20a8256e34, type: 2}
+  - {fileID: 11400000, guid: 1bfb96eff602c5f438838a20a8256e34, type: 2}
+  - {fileID: 11400000, guid: aec74e1660786bb4593905f5828810a5, type: 2}
+  - {fileID: 11400000, guid: aec74e1660786bb4593905f5828810a5, type: 2}
+  - {fileID: 11400000, guid: a7024bd178d9a7d42937413ff5697166, type: 2}
+  - {fileID: 11400000, guid: a7024bd178d9a7d42937413ff5697166, type: 2}
+  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
+  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
+  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
+  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
+  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
+  - {fileID: 11400000, guid: 27dd01929bc3fba4bb886d0afb1b8fa4, type: 2}
+  - {fileID: 11400000, guid: 27dd01929bc3fba4bb886d0afb1b8fa4, type: 2}
   - {fileID: 11400000, guid: fb0343564af02ea4aab6706bf0758123, type: 2}
+  - {fileID: 11400000, guid: 3869ffe2868a5924c81d6ca4f199ed38, type: 2}
+  - {fileID: 11400000, guid: 3869ffe2868a5924c81d6ca4f199ed38, type: 2}
+  - {fileID: 11400000, guid: 3869ffe2868a5924c81d6ca4f199ed38, type: 2}
   - {fileID: 11400000, guid: e1053fe57721b3045bd99d9d9739bd4b, type: 2}
-  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
-  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
-  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
-  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
-  - {fileID: 11400000, guid: 1bfb96eff602c5f438838a20a8256e34, type: 2}
-  - {fileID: 11400000, guid: 1bfb96eff602c5f438838a20a8256e34, type: 2}
-  - {fileID: 11400000, guid: 1bfb96eff602c5f438838a20a8256e34, type: 2}
-  - {fileID: 11400000, guid: aec74e1660786bb4593905f5828810a5, type: 2}
-  - {fileID: 11400000, guid: aec74e1660786bb4593905f5828810a5, type: 2}
-  - {fileID: 11400000, guid: a7024bd178d9a7d42937413ff5697166, type: 2}
-  - {fileID: 11400000, guid: a7024bd178d9a7d42937413ff5697166, type: 2}
-  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
-  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
-  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
-  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
-  - {fileID: 11400000, guid: 27dd01929bc3fba4bb886d0afb1b8fa4, type: 2}
-  - {fileID: 11400000, guid: 27dd01929bc3fba4bb886d0afb1b8fa4, type: 2}
-  - {fileID: 11400000, guid: 3869ffe2868a5924c81d6ca4f199ed38, type: 2}
-  - {fileID: 11400000, guid: 3869ffe2868a5924c81d6ca4f199ed38, type: 2}
+  - {fileID: 11400000, guid: d3551e1258deb2d4fb171800ad74e9e8, type: 2}
   - {fileID: 11400000, guid: d3551e1258deb2d4fb171800ad74e9e8, type: 2}
   - {fileID: 11400000, guid: d3551e1258deb2d4fb171800ad74e9e8, type: 2}
   - {fileID: 11400000, guid: d3551e1258deb2d4fb171800ad74e9e8, type: 2}
@@ -41139,6 +41293,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1980952485757001167}
   - component: {fileID: 7151325773854102481}
+  - component: {fileID: 7151325773854102482}
   m_Layer: 0
   m_Name: SFXManager
   m_TagString: Untagged
@@ -41413,6 +41568,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SFXManager
   _sfxGO: {fileID: 7520114021066348328, guid: 1699ba9a8e968264eb3041044dc02539, type: 3}
+--- !u!114 &7151325773854102482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6967859096650005733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5612a72e94a60439848628154f4166, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallsHitSoundManager
+  _ballManagerRef: {fileID: 7629300672917063989}
+  _poolCueRef: {fileID: 1329384399453463593}
+  _cueBall: {fileID: 287431215932969942}
+  _hitSFX: {fileID: 8300000, guid: a7aa01d9579cb134bb568ee32fe883ac, type: 3}
 --- !u!222 &7156363842504049903
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -46569,6 +46740,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3473689511954468417}
     - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
+      propertyPath: _ctsSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 87865d787c3286440a1422bad91d93da, type: 3}
+    - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
+      propertyPath: _corkSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 4ebcea75cd1505e4ab4cf63723688213, type: 3}
+    - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
       propertyPath: _endPocket
       value: 
       objectReference: {fileID: 5584484841107000529}
@@ -46605,6 +46784,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1329384399453463593}
     - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
+      propertyPath: _reverseSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 7cbe3c98b8d82f540aef3cf8fcd5b71e, type: 3}
+    - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
+      propertyPath: _scratchSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 2df4a601415f24a43b2a82cb0983950d, type: 3}
+    - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
       propertyPath: _yHideValue
       value: -2.2
       objectReference: {fileID: 0}
@@ -46629,6 +46816,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
+      propertyPath: _flatlineSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: f3a6eb4ef10bf0749bebbb264f615795, type: 3}
+    - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
       propertyPath: _pocketUIRef
       value: 
       objectReference: {fileID: 7783877761384342244}
@@ -46645,9 +46836,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2590720760163264231}
     - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
+      propertyPath: _rightBallSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: a4ab6e37457c1c446b800374540f5c9f, type: 3}
+    - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
       propertyPath: _scratchAudio
       value: 
       objectReference: {fileID: 8300000, guid: 2df4a601415f24a43b2a82cb0983950d, type: 3}
+    - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
+      propertyPath: _wrongBallSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 65b4a882b6e05cb499da92f5d66a28b7, type: 3}
     - target: {fileID: 4378250812818283918, guid: 5d6795b89673c54489264f53fb186b4e, type: 3}
       propertyPath: _scoreboardRef
       value: 
@@ -47050,6 +47249,7 @@ Transform:
   - {fileID: 4736586538965487747}
   - {fileID: 1980952485757001167}
   - {fileID: 4247406600894731321}
+  - {fileID: 1759647644}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &7287299760876506907
@@ -48639,6 +48839,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5947840544792519320}
     - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
+      propertyPath: _hitSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: a7aa01d9579cb134bb568ee32fe883ac, type: 3}
+    - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
       propertyPath: _cueBall
       value: 
       objectReference: {fileID: 287431215932969942}
@@ -48651,9 +48855,17 @@ PrefabInstance:
       value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
+      propertyPath: _rocketSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: ebd4b40615eadb045b73bae148326848, type: 3}
+    - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
       propertyPath: _curveForce
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
+      propertyPath: _rdmPowerSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 43493436b386d9045a5f690803b13cd8, type: 3}
     - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
       propertyPath: _chargeVisual
       value: 
@@ -48662,6 +48874,10 @@ PrefabInstance:
       propertyPath: _cueBallExtra
       value: 
       objectReference: {fileID: 7175569715722917707, guid: dfd0da2ea1173fd4d8884154567a3e0c, type: 3}
+    - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
+      propertyPath: _multiShotSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 8394ab447454fec45851aaf623e7f409, type: 3}
     - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
       propertyPath: _poolCueModel
       value: 

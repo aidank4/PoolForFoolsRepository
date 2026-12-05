@@ -1,13 +1,18 @@
+using System;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class Ball : MonoBehaviour
 {
+    [Header("Audio")]
+    [SerializeField] private AudioClip _hitSFX;
+    
     private Rigidbody _ballRb;
     private float _minSpeed = 0.2f;
 
-
+    //EVENTS
+    public event Action BallsTouched;
 
     private void Awake()
     {
@@ -37,5 +42,14 @@ public class Ball : MonoBehaviour
         //run infinitely like a slow update
         yield return new WaitForSeconds(0.5f);
         StartCoroutine(MovementCheck());
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "SolidBall" || collision.gameObject.tag == "StripedBall" || collision.gameObject.tag == "EightBall"
+            || collision.gameObject.tag == "CueBall" || collision.gameObject.tag == "CueBallExtra")
+        {
+            BallsTouched?.Invoke(); //Event will cause other script to play sound
+        }
     }
 }

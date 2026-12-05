@@ -21,6 +21,13 @@ public class Player : MonoBehaviour
     public GameObject poolCueParent { get; private set; }
 
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip _hitSFX;
+    [SerializeField] private AudioClip _rocketSFX;
+    [SerializeField] private AudioClip _multiShotSFX;
+    [SerializeField] private AudioClip _rdmPowerSFX;
+
+
     [Header("Modifiable Shot Mechanics")]
     [SerializeField] private float _defaultShotSpeed = 5f;
     [SerializeField] private float _maxCharge = 1f; //seconds of time a player can hold down shoot at max
@@ -77,6 +84,7 @@ public class Player : MonoBehaviour
     //EVENTS
     public event Action<bool> ShotCompleted; //Event for the ball manager to start checking to see for time to switch turn
     private event Action<ClickStage> Shoot; //Gets set to the correct shot type with power up usages
+    public event Action<GameObject> BallSpawned; //Calls for extra balls so that they have sound
 
 
 
@@ -237,6 +245,7 @@ public class Player : MonoBehaviour
         //On release
         if (stage == ClickStage.Released && _shooting && !_stopShot)
         {
+            PlayHitSound();
             _shooting = false;
             _holdStarted = false;
             _turnManagerScript.keepTurn = false; //reset keep turn bool to false so that it only gets set true if the correct ball is scored
@@ -265,6 +274,7 @@ public class Player : MonoBehaviour
         //On release
         if (stage == ClickStage.Released && _shooting && !_stopShot)
         {
+            SFXManager.Instance.PlaySFX(_rocketSFX, 1f, false, 0.25f); //1 for full volume, no loop, 0.25 second delay
             _shooting = false;
             _turnManagerScript.keepTurn = false;
 
@@ -283,6 +293,7 @@ public class Player : MonoBehaviour
     {
         if (stage == ClickStage.Pressed && shootAvailable)
         {
+            SFXManager.Instance.PlaySFX(_rdmPowerSFX, 1f, true, 0f); //Full volume, loop, no delay
             _shooting = true;
             _stopShot = false;
             //_startingPos = poolCueParent.transform.position;
@@ -309,6 +320,7 @@ public class Player : MonoBehaviour
         }
         if (stage == ClickStage.Released && _shooting && !_stopShot)
         {
+            PlayHitSound();
             _shooting = false;
             _holdStarted = false;
             _turnManagerScript.keepTurn = false; //reset keep turn bool to false so that it only gets set true if the correct ball is scored
@@ -337,7 +349,7 @@ public class Player : MonoBehaviour
 
 
         //Visually charge up and down multiple times
-        while (count < 4)
+        while (count < 8)
         {
             while (goingUp)
             {
@@ -389,6 +401,7 @@ public class Player : MonoBehaviour
             }
         }
         //shoot the ball
+        PlayHitSound();
         _shooting = false;
         _turnManagerScript.keepTurn = false;
         _chargeVisual.gameObject.SetActive(false);
@@ -415,6 +428,7 @@ public class Player : MonoBehaviour
         }
         else if (stage == ClickStage.Released && _shooting && !_stopShot)
         {
+            PlayHitSound();
             _shooting = false;
             _holdStarted = false;
             _turnManagerScript.keepTurn = false;
@@ -443,10 +457,12 @@ public class Player : MonoBehaviour
 
         //spawn balls and set physics off
         _extraCueBallA = Instantiate(_cueBallExtra, ballAPos, Quaternion.identity);
+        BallSpawned?.Invoke(_extraCueBallA);
         _extraCueBallA.GetComponent<Rigidbody>().isKinematic = true;
         _extraCueBallA.GetComponent<Collider>().isTrigger = true;
 
         _extraCueBallB = Instantiate(_cueBallExtra, ballBPos, Quaternion.identity);
+        BallSpawned?.Invoke(_extraCueBallB);
         _extraCueBallB.GetComponent<Rigidbody>().isKinematic = true;
         _extraCueBallB.GetComponent<Collider>().isTrigger = true;
 
@@ -666,6 +682,14 @@ public class Player : MonoBehaviour
 
 
     /// <summary>
+    /// Hit sound plays
+    /// </summary>
+    private void PlayHitSound()
+    {
+        SFXManager.Instance.PlaySFX(_hitSFX, 0.7f, false, 0.1f); //0.7 volume, no loop, 0.1 second delay
+    }
+
+    /// <summary>
     /// Invokes ShotCompleted
     /// </summary>
     private void ShotCompletedEvent()
@@ -683,6 +707,7 @@ public class Player : MonoBehaviour
         if (powerUP.id == "Multi Shot")
         {
             SpawnMultiBalls();
+            SFXManager.Instance.PlaySFX(_multiShotSFX, 1f, false, 0.3f); //full volume, no loop, 0.3 second delay
             Shoot = MultiShoot;
         }
         if (powerUP.id == "Rocket Shot")

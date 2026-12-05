@@ -118,7 +118,16 @@ public class VFXManager : MonoBehaviour
     public IEnumerator PlayFireworks(Vector3 pos, bool sabotage)
     {
         ActivateFirework(pos, sabotage);
-        yield return new WaitForSeconds(4f);
+        //align with sfx length
+        if (sabotage)
+        {
+            yield return new WaitForSeconds(2f); //horns is 2
+
+        }
+        else
+        {
+            yield return new WaitForSeconds(6f); //clapping is 6 seconds
+        }
         HideFireWork(sabotage);
     }
 

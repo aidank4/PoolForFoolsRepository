@@ -48,7 +48,7 @@ public class Pause : MonoBehaviour
         {
             UnPaused?.Invoke();
             Time.timeScale = 1f;
-            AudioListener.pause = false;
+            //AudioListener.pause = false;
 
             this.gameObject.SetActive(false); //Show Game
             InputManager.Instance.SwitchCurrentActionMap(previousState); //Input Map
@@ -56,7 +56,7 @@ public class Pause : MonoBehaviour
         else //pause on
         {
             pause = true;
-            AudioListener.pause = true;
+            //AudioListener.pause = true;
 
             //Show UI
             this.gameObject.SetActive(true);

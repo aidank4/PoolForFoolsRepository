@@ -18,6 +18,7 @@ TagManager:
   - Wall
   - EndPocket
   - Pocket
+  - CueBallExtra
   layers:
   - Default
   - TransparentFX
