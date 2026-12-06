@@ -18815,7 +18815,7 @@ CanvasRenderer:
 --- !u!73398921 &2126627809682141360
 VFXRenderer:
   serializedVersion: 1
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -18890,36 +18890,9 @@ MonoBehaviour:
   - {fileID: 712982074211388821}
   - {fileID: 2109128988701734632}
   _availablePUs:
-  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
-  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
-  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
-  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
-  - {fileID: 11400000, guid: 538dad14a8d621c4c925966cc48876d5, type: 2}
-  - {fileID: 11400000, guid: e9ee3148d6b68bf42a59d79b307474c4, type: 2}
-  - {fileID: 11400000, guid: 1bfb96eff602c5f438838a20a8256e34, type: 2}
-  - {fileID: 11400000, guid: 1bfb96eff602c5f438838a20a8256e34, type: 2}
-  - {fileID: 11400000, guid: aec74e1660786bb4593905f5828810a5, type: 2}
-  - {fileID: 11400000, guid: aec74e1660786bb4593905f5828810a5, type: 2}
-  - {fileID: 11400000, guid: a7024bd178d9a7d42937413ff5697166, type: 2}
-  - {fileID: 11400000, guid: a7024bd178d9a7d42937413ff5697166, type: 2}
-  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
-  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
-  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
-  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
-  - {fileID: 11400000, guid: 5818e1831a8bac04b9c0d0716a850cc4, type: 2}
-  - {fileID: 11400000, guid: 27dd01929bc3fba4bb886d0afb1b8fa4, type: 2}
-  - {fileID: 11400000, guid: 27dd01929bc3fba4bb886d0afb1b8fa4, type: 2}
-  - {fileID: 11400000, guid: fb0343564af02ea4aab6706bf0758123, type: 2}
-  - {fileID: 11400000, guid: 3869ffe2868a5924c81d6ca4f199ed38, type: 2}
-  - {fileID: 11400000, guid: 3869ffe2868a5924c81d6ca4f199ed38, type: 2}
-  - {fileID: 11400000, guid: 3869ffe2868a5924c81d6ca4f199ed38, type: 2}
   - {fileID: 11400000, guid: e1053fe57721b3045bd99d9d9739bd4b, type: 2}
-  - {fileID: 11400000, guid: d3551e1258deb2d4fb171800ad74e9e8, type: 2}
-  - {fileID: 11400000, guid: d3551e1258deb2d4fb171800ad74e9e8, type: 2}
-  - {fileID: 11400000, guid: d3551e1258deb2d4fb171800ad74e9e8, type: 2}
-  - {fileID: 11400000, guid: d3551e1258deb2d4fb171800ad74e9e8, type: 2}
-  - {fileID: 11400000, guid: d3551e1258deb2d4fb171800ad74e9e8, type: 2}
-  _testingPowerUps: 0
+  - {fileID: 11400000, guid: a7024bd178d9a7d42937413ff5697166, type: 2}
+  _testingPowerUps: 1
   _extraPowerUp: {fileID: 0}
 --- !u!224 &2144085426532482263
 RectTransform:
@@ -20809,9 +20782,9 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 3593086966967865165}
+    m_SelectOnUp: {fileID: 8857525916193191229}
     m_SelectOnDown: {fileID: 4067194643381161051}
-    m_SelectOnLeft: {fileID: 3593086966967865165}
+    m_SelectOnLeft: {fileID: 8857525916193191229}
     m_SelectOnRight: {fileID: 4067194643381161051}
   m_Transition: 1
   m_Colors:
@@ -24887,7 +24860,7 @@ MonoBehaviour:
 --- !u!73398921 &3641385305488448538
 VFXRenderer:
   serializedVersion: 1
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -25325,7 +25298,7 @@ CanvasRenderer:
 --- !u!73398921 &3900560040298425600
 VFXRenderer:
   serializedVersion: 1
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -32451,7 +32424,7 @@ CanvasRenderer:
 --- !u!73398921 &5113789169016011446
 VFXRenderer:
   serializedVersion: 1
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -33795,7 +33768,7 @@ SphereCollider:
 --- !u!73398921 &5548531592535534844
 VFXRenderer:
   serializedVersion: 1
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -34331,7 +34304,7 @@ GameObject:
 --- !u!73398921 &5889271166870793841
 VFXRenderer:
   serializedVersion: 1
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -35720,7 +35693,7 @@ GameObject:
 --- !u!73398921 &6359002322742266077
 VFXRenderer:
   serializedVersion: 1
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -36381,7 +36354,7 @@ GameObject:
 --- !u!73398921 &6668302046407716793
 VFXRenderer:
   serializedVersion: 1
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -51896,7 +51869,7 @@ MonoBehaviour:
 --- !u!73398921 &9219769604860370024
 VFXRenderer:
   serializedVersion: 1
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}

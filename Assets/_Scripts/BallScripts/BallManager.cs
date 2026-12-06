@@ -730,7 +730,15 @@ public class BallManager : MonoBehaviour
     private void HandleBallRespawn(GameObject ball)
     {
         _spawnedBalls.Add(ball);
-        //_checkBalls = true;
+        if (ballsBig) // If big balls make respawned ball big
+        {
+            ball.transform.localScale *= _gbSizeScaler;
+            Rigidbody ballRb = ball.GetComponent<Rigidbody>(); //Turn off and on physics or else balls get stuck "flying"
+
+            //off and on to let it clip up through floor
+            ballRb.isKinematic = true;
+            ballRb.isKinematic = false;
+        }
     }
 
 
