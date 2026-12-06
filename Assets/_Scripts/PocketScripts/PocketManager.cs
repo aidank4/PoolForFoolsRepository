@@ -903,7 +903,8 @@ public class PocketManager : MonoBehaviour
         Vector3 targetPos = _tableCenter.transform.position - ball.transform.position;
         ball.GetComponent<Rigidbody>().AddForce((targetPos.normalized + upDir) * (_pocketPushForce), ForceMode.Impulse); //Push it towards the table
 
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.4f);
+
         _selectedPocket.SetActive(true); //reenable pocket
         ShowHiddenCorks(); //if theres hidden corks show them
         Reversed?.Invoke();
