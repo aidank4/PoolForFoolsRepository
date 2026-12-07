@@ -27734,9 +27734,9 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 5180670855187575264}
+    m_SelectOnUp: {fileID: 924370260652116880}
     m_SelectOnDown: {fileID: 5641276146961298166}
-    m_SelectOnLeft: {fileID: 5180670855187575264}
+    m_SelectOnLeft: {fileID: 924370260652116880}
     m_SelectOnRight: {fileID: 5641276146961298166}
   m_Transition: 1
   m_Colors:
