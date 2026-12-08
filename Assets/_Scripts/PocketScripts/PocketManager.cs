@@ -1000,7 +1000,8 @@ public class PocketManager : MonoBehaviour
             float percent = timer / _epAnimTime;
             _endPocket.transform.position = Vector3.Lerp(_epHidePos, _epShowPos, percent); //Move towards end pos
             timer += Time.deltaTime;
-            yield return null;
+            //yield return null;
+            yield return new WaitForEndOfFrame();
         }
         _endPocket.transform.position = _epShowPos; //Set it as the position will be almost there
         _vfxManager.PocketVFXOn();
@@ -1026,7 +1027,8 @@ public class PocketManager : MonoBehaviour
             float percent = timer / _epAnimTime;
             _endPocket.transform.position = Vector3.Lerp(_epShowPos, _epHidePos, percent); //Move towards end pos
             timer += Time.deltaTime;
-            yield return null;
+            //yield return null;
+            yield return new WaitForEndOfFrame();
         }
         _endPocket.transform.position = _epHidePos;
         _endPocket.SetActive(false);
@@ -1043,8 +1045,10 @@ public class PocketManager : MonoBehaviour
         if (epActive && !_epRaised)
         {
             StartCoroutine(RaiseEndPocket());
+            Debug.Log("Cover");
             if (!_allPocketsCovered)
             {
+                Debug.Log("Not Covered");
                 CoverPockets(true);
             }
             else
@@ -1057,9 +1061,11 @@ public class PocketManager : MonoBehaviour
         //Lower
         else if (!epActive && _epRaised)
         {
+            Debug.Log("Release");
             StartCoroutine(LowerEndPocket());
             if (_allPocketsCovered) //PROBABLY ADD || MOSTPOCKETSCOVERED
             {
+                Debug.Log("All covered");
                 StartCoroutine(ReleasePockets());
                 _lastPocketEnded = true;
             }
