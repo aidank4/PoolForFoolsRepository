@@ -25228,8 +25228,8 @@ MonoBehaviour:
   _pOneGlow: {fileID: 3007619021690302734}
   _pTwoGlow: {fileID: 4426465616341121776}
   _turnManagerRef: {fileID: 8725392131270178334}
-  pOneScore: 6
-  pTwoScore: 6
+  pOneScore: 0
+  pTwoScore: 0
 --- !u!224 &4999136602596255104
 RectTransform:
   m_ObjectHideFlags: 0
