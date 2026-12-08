@@ -185,3 +185,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543923deb296d394e969ed7d95044b16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExtraBall
+  _hitSFX: {fileID: 0}

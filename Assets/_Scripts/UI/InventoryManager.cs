@@ -77,10 +77,10 @@ public class InventoryManager : MonoBehaviour
 
     private void Update()
     {
-        //if (Input.GetKeyDown(KeyCode.X)) //HACKS
-        //{
-        //    AddPowerUp();
-        //}
+        if (Input.GetKeyDown(KeyCode.X)) //HACKS
+        {
+            AddPowerUp();
+        }
 
         if (InputManager.Instance.currentActionMap.name == "UI")
         {
@@ -238,6 +238,7 @@ public class InventoryManager : MonoBehaviour
             }
             else if (_currentInventoryPUs[i] != null && i == _currentInventoryPUs.Length - 1) // last index and no inventory space
             {
+                StartCoroutine(_powerUpUIScript.DisplayPowerUpIcon(selectedPowerUp));
                 _extraPowerUp = selectedPowerUp; //extra will be swapped or tossed away later
 
             }
@@ -594,7 +595,21 @@ public class InventoryManager : MonoBehaviour
     {
         if (_extraPowerUp != null)
         {
-            _powerUpUIScript.ShowPUConflictUI(_extraPowerUp); //have to swap or toss extra PU before turn switch
+            for (int i = 0; i < _currentInventoryPUs.Length; i++) //check inventory space before prompting for swap
+            {
+                if (_currentInventoryPUs[i] == null) //if there is open space add random power up there
+                {
+                    _currentInventoryPUs[i] = _extraPowerUp;
+                    SetIcons();
+                    InventoryReady?.Invoke(); //TurnManager listening to know when turn can be switched
+                    return;
+                }
+                else if (_currentInventoryPUs[i] != null && i == _currentInventoryPUs.Length - 1) // last index and no inventory space
+                {
+                    _powerUpUIScript.ShowPUConflictUI(_extraPowerUp); //have to swap or toss extra PU before turn switch
+                }
+            }
+            //_powerUpUIScript.ShowPUConflictUI(_extraPowerUp); //have to swap or toss extra PU before turn switch
         }
         else
         {
