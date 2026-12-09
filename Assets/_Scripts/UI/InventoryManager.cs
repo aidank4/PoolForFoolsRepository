@@ -238,7 +238,7 @@ public class InventoryManager : MonoBehaviour
             }
             else if (_currentInventoryPUs[i] != null && i == _currentInventoryPUs.Length - 1) // last index and no inventory space
             {
-                StartCoroutine(_powerUpUIScript.DisplayPowerUpIcon(selectedPowerUp));
+                //StartCoroutine(_powerUpUIScript.DisplayPowerUpIcon(selectedPowerUp));
                 _extraPowerUp = selectedPowerUp; //extra will be swapped or tossed away later
 
             }
