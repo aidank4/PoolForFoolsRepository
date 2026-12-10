@@ -20701,7 +20701,7 @@ PrefabInstance:
       objectReference: {fileID: 8725392131270178334}
     - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
       propertyPath: _rocketShotForce
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5795993226912930031, guid: 15612147a48dd1149894f367c25f843e, type: 3}
       propertyPath: _multiBallShotAngle
@@ -22323,7 +22323,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 100}
+  m_AnchoredPosition: {x: 0, y: 99.999985}
   m_SizeDelta: {x: 400, y: 400}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &2985347643157085449
@@ -35659,7 +35659,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -72.30005, y: -19.700806}
+  m_AnchoredPosition: {x: -72.30005, y: -19.70079}
   m_SizeDelta: {x: 350, y: 200}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &6516806552450787950
@@ -47753,7 +47753,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -77.8999, y: -20.300781}
+  m_AnchoredPosition: {x: -77.8999, y: -20.300766}
   m_SizeDelta: {x: 1200, y: 200}
   m_Pivot: {x: 1, y: 0}
 --- !u!224 &9042837115852383171
